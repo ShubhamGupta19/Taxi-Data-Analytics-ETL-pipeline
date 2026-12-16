@@ -63,3 +63,9 @@ Compare the output table's row count and distinct trip count with the source cou
 ## Trade-offs
 
 The reporting table is designed for trip-level analysis. Check dimension coverage before expanding to more batches because inner joins can drop unmatched trips.
+
+## Original project diagrams
+
+![Original cloud architecture concept](architecture.jpg)
+
+![Original taxi trip dimensional model](data_model.jpeg)
