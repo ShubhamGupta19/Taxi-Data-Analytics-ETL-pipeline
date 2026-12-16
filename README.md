@@ -4,6 +4,12 @@
 
 **How do fares vary by pickup hour and payment type?** This project turns yellow taxi records into a trip-level dataset for exploring that question. The [notebook](Taxi%20Data%20Pipeline.ipynb) builds the model in pandas. The [warehouse query](analytics_query.sql) joins seven dimensions into a single reporting table.
 
+[Example](#try-the-example) · [Architecture](#from-raw-trips-to-reporting) · [Setup](#run-the-notebook-locally) · [Trade-offs](#trade-offs)
+
+## Try the example
+
+Start with one batch of yellow taxi trips. Use the reporting query below to compare average fare by pickup hour and payment method, then reconcile the result with the input trip count.
+
 ## From raw trips to reporting
 
 ```mermaid
@@ -53,3 +59,7 @@ ORDER BY pickup_hour, trips DESC;
 Compare the output table's row count and distinct trip count with the source count. Each should match for a single batch. Missing dimension rows can remove trips through inner joins.
 
 [Field definitions](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) · [Cloud architecture concept](architecture.jpg) · [Original data model](data_model.jpeg)
+
+## Trade-offs
+
+The reporting table is designed for trip-level analysis. Check dimension coverage before expanding to more batches because inner joins can drop unmatched trips.
