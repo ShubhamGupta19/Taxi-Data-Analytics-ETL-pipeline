@@ -6,15 +6,13 @@
 
 [Example](#try-the-example) · [Architecture](#from-raw-trips-to-reporting) · [Setup](#run-the-notebook-locally) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![Tech stack flow](docs/tech-stack-flow.svg)
-
 ## Try the example
 
 Start with one batch of yellow taxi trips. Use the reporting query below to compare average fare by pickup hour and payment method, then reconcile the result with the input trip count.
 
-## From raw trips to reporting
+## System architecture
+
+### From raw trips to reporting
 
 ```mermaid
 flowchart TD
@@ -28,6 +26,14 @@ flowchart TD
 ```
 
 Each dimension currently has one row per input trip. The location keys identify rows in this batch. The separate **PULocationID** and **DOLocationID** fields identify TLC zones, so two pickups in the same zone can join independently. Batch-local IDs start over on each run.
+
+## Tech stack flow
+
+![Tech stack flow](docs/tech-stack-flow.svg)
+
+## Data quality and reliability
+
+The reporting grain is one row per trip. Before relying on totals, compare the joined row count and distinct trip count with the source batch. Missing dimension keys can drop trips through inner joins.
 
 ## Run the notebook locally
 
@@ -64,12 +70,12 @@ Compare the output table's row count and distinct trip count with the source cou
 
 [Field definitions](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) · [Cloud architecture concept](architecture.jpg) · [Original data model](data_model.jpeg)
 
-## Trade-offs
-
-The reporting table is designed for trip-level analysis. Check dimension coverage before expanding to more batches because inner joins can drop unmatched trips.
-
 ## Original project diagrams
 
 ![Original cloud architecture concept](architecture.jpg)
 
 ![Original taxi trip dimensional model](data_model.jpeg)
+
+## Trade-offs
+
+The reporting table is designed for trip-level analysis. Check dimension coverage before expanding to more batches because inner joins can drop unmatched trips.
