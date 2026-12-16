@@ -6,6 +6,10 @@
 
 [Example](#try-the-example) · [Architecture](#from-raw-trips-to-reporting) · [Setup](#run-the-notebook-locally) · [Trade-offs](#trade-offs)
 
+## Tech stack flow
+
+![Tech stack flow](docs/tech-stack-flow.svg)
+
 ## Try the example
 
 Start with one batch of yellow taxi trips. Use the reporting query below to compare average fare by pickup hour and payment method, then reconcile the result with the input trip count.
